@@ -206,24 +206,27 @@ const SpeechRecognition =
   };
 
   recognition.onresult = (event) => {
+    let newInterim = "";
+
     for (let i = event.resultIndex; i < event.results.length; i++) {
       const transcript = event.results[i][0].transcript;
 
       if (event.results[i].isFinal) {
-        // Process special markers
         const processedTranscript = transcript
           .replace(/period/gi, ".")
           .replace(/comma/gi, ",")
           .replace(/\s+/g, " ")
           .trim();
 
-        // Insert final text at the cursor position
-        insertTextAtCursor(processedTranscript);
+        if (processedTranscript) {
+          insertTextAtCursor(processedTranscript);
+        }
       } else {
-        interimText += transcript;
+        newInterim += transcript;
       }
     }
 
+    interimText = newInterim;
     updateInterimDisplay();
   };
 
