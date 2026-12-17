@@ -51,8 +51,13 @@
         </div>
 
         <!-- Footer -->
-        <div class="mt-6 text-center text-sm text-gray-400">
-          <p>Speech recognition | <span id="lang-display">ru-RU</span></p>
+        <div class="w-full mt-6 flex items-center justify-around gap-3 text-sm text-gray-400">
+          <span>Speech recognition</span>
+          <div class="inline-flex rounded-lg overflow-hidden border border-white/20">
+            <button id="lang-ru" type="button" class="lang-btn px-4 py-1.5 font-semibold transition-colors">RU</button>
+            <button id="lang-en" type="button" class="lang-btn px-4 py-1.5 font-semibold transition-colors">EN</button>
+          </div>
+          <span id="lang-display">ru-RU</span>
         </div>
       </div>
     </div>

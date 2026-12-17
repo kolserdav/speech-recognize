@@ -206,8 +206,6 @@ const SpeechRecognition =
   };
 
   recognition.onresult = (event) => {
-    interimText = "";
-
     for (let i = event.resultIndex; i < event.results.length; i++) {
       const transcript = event.results[i][0].transcript;
 
@@ -324,6 +322,7 @@ const SpeechRecognition =
     if (isRecognizing) {
       try {
         recognition.stop();
+        recognition.abort();
         isRecognizing = false;
         buttonStart.disabled = false;
         buttonStop.disabled = true;
@@ -363,4 +362,33 @@ const SpeechRecognition =
   dataElement.addEventListener("input", autoGrow);
 
   window.addEventListener("resize", autoGrow);
+
+  const langDisplay = document.getElementById("lang-display");
+
+  function updateLangUI() {
+    langDisplay.textContent = recognition.lang;
+    for (const [lang, btn] of Object.entries(langButtons)) {
+      const active = lang === recognition.lang;
+      btn.classList.toggle("bg-blue-600", active);
+      btn.classList.toggle("text-white", active);
+      btn.classList.toggle("bg-transparent", !active);
+      btn.classList.toggle("text-gray-300", !active);
+    }
+  }
+
+  function setLang(lang) {
+    if (lang === recognition.lang) return;
+    recognition.lang = lang;
+    localStorage.setItem("speech-lang", lang);
+    updateLangUI();
+    showToast(lang === "ru-RU" ? "Язык: русский" : "Language: English");
+  }
+
+  const langButtons = {
+    "ru-RU": document.getElementById("lang-ru"),
+    "en-US": document.getElementById("lang-en"),
+  };
+
+  langButtons["ru-RU"].addEventListener("click", () => setLang("ru-RU"));
+  langButtons["en-US"].addEventListener("click", () => setLang("en-US"));
 })();
